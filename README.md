@@ -27,6 +27,25 @@ restart the server automatically (`node --watch`).
 
 Without Docker: `npm install && npm start` (Node 20+).
 
+## Deploy it online
+
+The game is one Node process, so any Docker host works. The `Dockerfile` builds the
+production image and the server listens on `$PORT` (set by the host).
+
+**Render (free, permanent `https://<name>.onrender.com` URL)**
+
+1. Push this branch and merge the pull request, so `main` has the `Dockerfile`.
+2. On <https://render.com>, sign up, then **New → Blueprint** and pick this repository.
+   Render reads `render.yaml` and creates the service.
+3. When it finishes, the game is live at the service's `onrender.com` address.
+
+Free instances sleep after ~15 minutes with no players and take ~30 seconds to wake on
+the next visit. For an always-on arena, switch the service to a paid instance type
+(Starter), or deploy the same image to Railway, Fly.io or a small VPS.
+
+Keep it to **one instance**: the arena lives in memory, so two instances would be two
+separate worlds.
+
 ## How it works
 
 - `server/` is the authority. It runs a 25 Hz loop that moves every snake, eats food,
