@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#05070f" />
+    <title>Slide — multiplayer snake arena</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <canvas id="arena"></canvas>
+
+    <div id="hud" class="hud is-hidden">
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">Score</span>
+          <span id="score" class="stat-value">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Length</span>
+          <span id="length" class="stat-value">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Rank</span>
+          <span id="rank" class="stat-value">—</span>
+        </div>
+      </div>
+
+      <aside class="panel leaderboard">
+        <h2>Leaderboard</h2>
+        <ol id="leaders"></ol>
+        <p id="online" class="online">0 snakes online</p>
+      </aside>
+
+      <div class="panel minimap">
+        <canvas id="minimap" width="150" height="150"></canvas>
+      </div>
+
+      <p id="hint" class="hint">Steer with your mouse · hold click or space to boost</p>
+      <button id="boost-btn" class="boost-btn" type="button">BOOST</button>
+    </div>
+
+    <div id="join" class="overlay">
+      <div class="card">
+        <h1 class="logo">SLIDE</h1>
+        <p class="tagline">eat · grow · outlast</p>
+
+        <label class="field">
+          <span class="field-label">Your name</span>
+          <input id="name-input" class="name-input" type="text" maxlength="16" placeholder="Anonymous snake" autocomplete="off" spellcheck="false" />
+        </label>
+
+        <div class="field">
+          <span class="field-label">Your colour</span>
+          <div id="swatches" class="swatches"></div>
+        </div>
+
+        <button id="play-btn" class="play" type="button">Play</button>
+        <p id="join-status" class="status"></p>
+      </div>
+    </div>
+
+    <div id="death" class="overlay is-hidden">
+      <div class="card card-small">
+        <h2 class="dead-title">You died</h2>
+        <p id="death-line" class="dead-line"></p>
+        <p id="death-stats" class="dead-stats"></p>
+        <button id="again-btn" class="play" type="button">Play again</button>
+      </div>
+    </div>
+
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>
